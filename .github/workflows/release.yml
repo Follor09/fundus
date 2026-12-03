@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - "v*"
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       publish:
@@ -16,7 +18,10 @@ on:
 
 jobs:
   publish:
-    if: github.event_name == 'push' || github.event.inputs.publish != 'Website'
+    # App installers only. The site archive is never attached to these releases.
+    if: >
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.publish != 'Website')
     permissions:
       contents: write
     strategy:
@@ -75,42 +80,51 @@ jobs:
           args: ${{ matrix.args }}
 
   website:
-    # The Pi downloads this archive from releases/latest/download/it-microevo-site.tar.gz.
-    # On a tag push it waits until tauri-action has created that tag's release.
-    # "Website" on workflow_dispatch uploads to the latest release and skips the app builds.
+    # The Pi downloads https://github.com/Follor09/fundus/releases/download/website/it-microevo-site.tar.gz
+    # from the existing prerelease tag "website" (not an app release, and not "latest").
+    if: >
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'Website') ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-22.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Skip main pushes that do not change the site
+        id: site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          before="${{ github.event.before }}"
+          if [ "$before" = "0000000000000000000000000000000000000000" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only "$before" HEAD | grep -q '^website/'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-node@v4
+        if: steps.site.outputs.run != 'false'
         with:
           node-version: lts/*
 
       - name: Build the static site
+        if: steps.site.outputs.run != 'false'
         run: node website/build.mjs
 
       - name: Pack the site
+        if: steps.site.outputs.run != 'false'
         run: tar -czf it-microevo-site.tar.gz -C website/dist .
 
-      - name: Upload the site to the release
+      - name: Upload the site to the website prerelease
+        if: steps.site.outputs.run != 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ "${{ github.event.inputs.publish }}" = "Website" ]; then
-            GITHUB_REF_NAME="$(gh release view --json tagName --jq .tagName)"
-            export GITHUB_REF_NAME
-          fi
-          echo "Release target: $GITHUB_REF_NAME"
-          deadline=$((SECONDS + 900))
-          until gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; do
-            if [ "$SECONDS" -ge "$deadline" ]; then
-              echo "Release $GITHUB_REF_NAME was not created within 15 minutes."
-              exit 1
-            fi
-            echo "Waiting for release $GITHUB_REF_NAME..."
-            sleep 20
-          done
-          gh release upload "$GITHUB_REF_NAME" it-microevo-site.tar.gz --clobber
+        run: gh release upload website it-microevo-site.tar.gz --clobber
