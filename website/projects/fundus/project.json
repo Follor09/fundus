@@ -18,7 +18,8 @@
       "Live updates while the app is open",
       "Open, show in folder, copy path",
       "English and German",
-      "Local only, no account, no telemetry"
+      "Local only, no account, no telemetry",
+      "Optional update check against GitHub. You can turn it off. A .deb install opens the download page instead of replacing itself."
     ]
   },
   "de": {
@@ -35,7 +36,8 @@
       "Live-Updates, solange das Programm läuft",
       "Öffnen, im Ordner zeigen, Pfad kopieren",
       "Deutsch und Englisch",
-      "Nur lokal, kein Konto, keine Telemetrie"
+      "Nur lokal, kein Konto, keine Telemetrie",
+      "Optionale Update-Prüfung bei GitHub. Du kannst sie ausschalten. Eine .deb-Installation öffnet die Download-Seite, statt sich selbst zu ersetzen."
     ]
   },
   "shots": [
@@ -96,6 +98,31 @@
     ],
     "overrides": {}
   },
+  "platformNotes": [
+    {
+      "id": "macos",
+      "command": "xattr -dr com.apple.quarantine /Applications/Fundus.app",
+      "en": {
+        "title": "First launch on macOS",
+        "body": "macOS shows “Fundus nicht geöffnet” / “Apple could not verify…” because Fundus is not notarized yet. Click Done, open System Settings > Privacy & Security, scroll down, and click Open Anyway next to Fundus. Or run:"
+      },
+      "de": {
+        "title": "Erster Start auf macOS",
+        "body": "macOS zeigt „Fundus nicht geöffnet“ bzw. „Apple could not verify…“, weil Fundus noch nicht notarisiert ist. Klicke auf Fertig, öffne Systemeinstellungen > Datenschutz & Sicherheit, scrolle nach unten und klicke neben Fundus auf Dennoch öffnen. Oder führe aus:"
+      }
+    },
+    {
+      "id": "windows",
+      "en": {
+        "title": "First launch on Windows",
+        "body": "SmartScreen may warn because Fundus is not signed yet. Choose More info > Run anyway."
+      },
+      "de": {
+        "title": "Erster Start unter Windows",
+        "body": "SmartScreen kann warnen, weil Fundus noch nicht signiert ist. Wähle Weitere Informationen > Trotzdem ausführen."
+      }
+    }
+  ],
   "requirements": {
     "en": [
       "Windows 10 or newer, 64-bit",
@@ -151,6 +178,26 @@
       "de": {
         "q": "Darf ich Fundus ändern oder weitergeben?",
         "a": "Du darfst es herunterladen und benutzen. Der Quellcode ist öffentlich, damit man ihn lesen kann. Änderungen, Forks und Weitergabe sind nicht erlaubt."
+      }
+    },
+    {
+      "en": {
+        "q": "Does Fundus connect to the internet?",
+        "a": "Only to check for updates on GitHub, and only if you leave that on or click Check for updates. File names stay on your computer. There is no other telemetry."
+      },
+      "de": {
+        "q": "Verbindet sich Fundus mit dem Internet?",
+        "a": "Nur um bei GitHub nach Updates zu suchen, und nur wenn du das eingeschaltet lässt oder auf Nach Updates suchen klickst. Dateinamen bleiben auf dem Rechner. Es gibt keine weitere Telemetrie."
+      }
+    },
+    {
+      "en": {
+        "q": "First launch on macOS",
+        "a": "macOS shows “Fundus nicht geöffnet” / “Apple could not verify…” because Fundus is not notarized yet. Click Done, open System Settings > Privacy & Security, scroll down, and click Open Anyway next to Fundus. Or run xattr -dr com.apple.quarantine /Applications/Fundus.app."
+      },
+      "de": {
+        "q": "Erster Start auf macOS",
+        "a": "macOS zeigt „Fundus nicht geöffnet“ bzw. „Apple could not verify…“, weil Fundus noch nicht notarisiert ist. Klicke auf Fertig, öffne Systemeinstellungen > Datenschutz & Sicherheit, scrolle nach unten und klicke neben Fundus auf Dennoch öffnen. Oder führe xattr -dr com.apple.quarantine /Applications/Fundus.app aus."
       }
     }
   ]

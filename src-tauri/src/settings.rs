@@ -49,6 +49,12 @@ pub struct Settings {
     pub hotkey: Hotkey,
     pub start_at_login: bool,
     pub language: String,
+    #[serde(default = "default_auto_check_updates")]
+    pub auto_check_updates: bool,
+}
+
+fn default_auto_check_updates() -> bool {
+    true
 }
 
 impl Default for Settings {
@@ -60,6 +66,7 @@ impl Default for Settings {
             hotkey: Hotkey::default(),
             start_at_login: false,
             language: "system".into(),
+            auto_check_updates: true,
         }
     }
 }

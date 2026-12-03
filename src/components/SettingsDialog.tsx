@@ -21,12 +21,24 @@ export function SettingsDialog({
   settings,
   onOpenChange,
   onSaved,
+  updateLabel,
+  onCheckUpdates,
+  checkingUpdates,
+  canInstall,
+  debInstall,
+  onInstall,
 }: {
   open: boolean;
   lang: Lang;
   settings: Settings;
   onOpenChange: (open: boolean) => void;
   onSaved: (settings: Settings, warning: string) => void;
+  updateLabel: string;
+  onCheckUpdates: () => void;
+  checkingUpdates: boolean;
+  canInstall: boolean;
+  debInstall: boolean;
+  onInstall: () => void;
 }) {
   const [draft, setDraft] = useState(settings);
   const [names, setNames] = useState(settings.excluded_dir_names.join("\n"));
@@ -161,6 +173,28 @@ export function SettingsDialog({
             <span className="text-[var(--muted)]">
               {hotkeyError ? t(lang, "hotkeyHint") : t(lang, "hotkeyHint")}
             </span>
+          </div>
+          <label className="flex items-center justify-between gap-3 text-sm">
+            <span>{t(lang, "autoCheckUpdates")}</span>
+            <Switch
+              checked={draft.auto_check_updates}
+              onCheckedChange={(checked) =>
+                setDraft((current) => ({ ...current, auto_check_updates: checked }))
+              }
+            />
+          </label>
+          <div className="grid gap-2 text-sm">
+            <div className="flex items-center justify-between gap-3">
+              <span>{updateLabel}</span>
+              <Button type="button" variant="outline" size="sm" onClick={onCheckUpdates} disabled={checkingUpdates}>
+                {t(lang, "checkUpdates")}
+              </Button>
+            </div>
+            {canInstall ? (
+              <Button type="button" size="sm" onClick={onInstall}>
+                {debInstall ? t(lang, "updateOpenPage") : t(lang, "updateInstall")}
+              </Button>
+            ) : null}
           </div>
           <label className="flex items-center justify-between gap-3 text-sm">
             <span>{t(lang, "startAtLogin")}</span>

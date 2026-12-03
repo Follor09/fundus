@@ -111,3 +111,56 @@ pub fn copy_text(text: String) -> Result<(), String> {
     let mut clipboard = arboard::Clipboard::new().map_err(|err| err.to_string())?;
     clipboard.set_text(text).map_err(|err| err.to_string())
 }
+
+/// How this build can apply an update. A `.deb` install cannot replace itself.
+#[tauri::command]
+pub fn install_channel() -> &'static str {
+    install_channel_for(linux_is_appimage())
+}
+
+fn linux_is_appimage() -> bool {
+    if std::env::var_os("APPIMAGE").is_some() {
+        return true;
+    }
+    #[cfg(target_os = "linux")]
+    if let Ok(path) = std::fs::read_link("/proc/self/exe") {
+        let text = path.to_string_lossy();
+        if text.contains(".mount_") || text.contains("AppImage") {
+            return true;
+        }
+    }
+    false
+}
+
+fn install_channel_for(appimage: bool) -> &'static str {
+    #[cfg(target_os = "linux")]
+    {
+        return if appimage { "appimage" } else { "deb" };
+    }
+    #[cfg(target_os = "windows")]
+    {
+        let _ = appimage;
+        return "windows";
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let _ = appimage;
+        return "macos";
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
+    {
+        let _ = appimage;
+        "other"
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::install_channel;
+
+    #[test]
+    fn install_channel_names_a_known_package() {
+        let channel = install_channel();
+        assert!(["appimage", "deb", "windows", "macos", "other"].contains(&channel));
+    }
+}

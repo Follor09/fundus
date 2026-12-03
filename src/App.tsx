@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { openPath, revealItemInDir } from "@tauri-apps/plugin-opener";
+import { openPath, openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
+import type { Update } from "@tauri-apps/plugin-updater";
+import { relaunch } from "@tauri-apps/plugin-process";
 
 import { SettingsDialog } from "@/components/SettingsDialog";
+import { UpdateDialog } from "@/components/UpdateDialog";
 import { Button } from "@/components/ui/button";
 import { highlightName } from "@/highlight";
 import {
@@ -15,6 +18,7 @@ import {
   type Lang,
 } from "@/i18n";
 import type { IndexStatus, Kind, SearchHit, SearchResponse, Settings, SortKey } from "@/types";
+import { lookForUpdate, type UpdateCheck } from "@/updates";
 
 export default function App() {
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -33,6 +37,12 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const requestId = useRef(0);
+  const updateRef = useRef<Update | null>(null);
+  const dismissedVersion = useRef<string | null>(null);
+  const [installChannel, setInstallChannel] = useState("other");
+  const [updateCheck, setUpdateCheck] = useState<UpdateCheck>({ kind: "idle" });
+  const [updateOffer, setUpdateOffer] = useState<{ version: string; notes: string } | null>(null);
+  const [installing, setInstalling] = useState(false);
 
   useEffect(() => {
     let unlistenStatus: (() => void) | undefined;
@@ -56,6 +66,7 @@ export default function App() {
       });
       unlistenSettings = await listen("open-settings", () => setSettingsOpen(true));
       inputRef.current?.focus();
+      void invoke<string>("install_channel").then(setInstallChannel).catch(() => {});
     })();
     return () => {
       unlistenStatus?.();
@@ -63,6 +74,62 @@ export default function App() {
       unlistenSettings?.();
     };
   }, []);
+
+  function updateStatusText() {
+    if (updateCheck.kind === "checking") return t(lang, "updateChecking");
+    if (updateCheck.kind === "uptodate") return t(lang, "updateUpToDate");
+    if (updateCheck.kind === "available") return t(lang, "updateAvailable", { version: updateCheck.version });
+    if (updateCheck.kind === "error") return updateCheck.message || t(lang, "updateError");
+    return "";
+  }
+
+  function dismissOffer() {
+    if (updateOffer) dismissedVersion.current = updateOffer.version;
+    setUpdateOffer(null);
+  }
+
+  async function installAvailable() {
+    const version = updateOffer?.version ?? (updateCheck.kind === "available" ? updateCheck.version : "");
+    if (installChannel === "deb") {
+      await openUrl("https://it-microevo.de/fundus/");
+      if (version) dismissedVersion.current = version;
+      setUpdateOffer(null);
+      return;
+    }
+    const update = updateRef.current;
+    if (!update) return;
+    setInstalling(true);
+    try {
+      await update.downloadAndInstall();
+      await relaunch();
+    } catch (installError) {
+      const message = installError instanceof Error ? installError.message : String(installError);
+      setUpdateCheck({ kind: "error", message });
+      setInstalling(false);
+    }
+  }
+
+  async function checkUpdates(nag: boolean) {
+    setUpdateCheck({ kind: "checking" });
+    const previous = updateRef.current;
+    const found = await lookForUpdate();
+    if (previous && previous !== found.update) {
+      await previous.close().catch(() => {});
+    }
+    updateRef.current = found.update;
+    setUpdateCheck(found.status);
+    if (nag && found.status.kind === "available" && dismissedVersion.current !== found.status.version) {
+      setUpdateOffer({ version: found.status.version, notes: found.status.notes });
+    }
+  }
+
+  useEffect(() => {
+    if (!settings?.auto_check_updates) return;
+    const timer = window.setTimeout(() => {
+      void checkUpdates(true);
+    }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [settings?.auto_check_updates]);
 
   useEffect(() => {
     const id = ++requestId.current;
@@ -290,6 +357,24 @@ export default function App() {
             setLang(resolveLang(next.language));
             if (warning) setNotice(warning);
           }}
+          updateLabel={updateStatusText()}
+          onCheckUpdates={() => void checkUpdates(false)}
+          checkingUpdates={updateCheck.kind === "checking" || installing}
+          canInstall={updateCheck.kind === "available"}
+          debInstall={installChannel === "deb"}
+          onInstall={() => void installAvailable()}
+        />
+      ) : null}
+      {updateOffer ? (
+        <UpdateDialog
+          open
+          lang={lang}
+          version={updateOffer.version}
+          notes={updateOffer.notes}
+          debInstall={installChannel === "deb"}
+          installing={installing}
+          onLater={dismissOffer}
+          onInstall={() => void installAvailable()}
         />
       ) : null}
     </div>

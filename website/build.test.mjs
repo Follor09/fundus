@@ -73,6 +73,10 @@ test("downloads are pending without a github repo and linked when one is set", (
   assert.match(html, /Aktuelles Release/);
   assert.match(html, /kein Screenshot/);
   assert.match(html, /Fragen/);
+  assert.match(html, /Open Anyway/);
+  assert.match(html, /Dennoch öffnen/);
+  assert.match(html, /Trotzdem ausführen/);
+  assert.match(html, /xattr -dr com\.apple\.quarantine \/Applications\/Fundus\.app/);
   assert.doesNotMatch(html, /Release pending/);
   assert.doesNotMatch(html, /\/var\/www/);
   assert.doesNotMatch(html, /open source/i);
@@ -103,4 +107,6 @@ test("legal pages, footer, and no remote assets", () => {
   assert.match(pages["cookies/index.html"], /sessionStorage/);
   assert.match(pages["index.html"], /Über IT-Microevo/);
   assert.match(pages["index.html"], /About IT-Microevo/);
+  assert.match(privacy, /objects\.githubusercontent\.com/);
+  assert.match(privacy, /Automatisch nach Updates suchen/);
 });

@@ -129,7 +129,24 @@ function downloadBlock(project) {
     <h2>${both("Download", "Download")}</h2>
     <p class="note">${both("The buttons open GitHub Releases. This website does not host the installers.", "Die Schaltflächen öffnen GitHub Releases. Diese Website stellt die Installer nicht bereit.")}</p>
     <div class="download-grid">${items}</div>
+    ${platformNotesBlock(project)}
   </section>`;
+}
+
+function platformNotesBlock(project) {
+  const notes = Array.isArray(project.platformNotes) ? project.platformNotes : [];
+  return notes
+    .map((note) => {
+      const command = note.command
+        ? `<pre><code>${escapeHtml(note.command)}</code></pre>`
+        : "";
+      return `<aside class="platform-note">
+        <h3>${both(escapeHtml(note.en?.title || ""), escapeHtml(note.de?.title || ""))}</h3>
+        <p>${both(escapeHtml(note.en?.body || ""), escapeHtml(note.de?.body || ""))}</p>
+        ${command}
+      </aside>`;
+    })
+    .join("");
 }
 
 function requirementsBlock(project) {
@@ -286,7 +303,7 @@ function privacyPage() {
       <h2>Downloads and GitHub</h2>
       <p>Download buttons link to <a href="https://github.com/Follor09/fundus/releases/latest">github.com/Follor09/fundus/releases/latest</a>. Your browser may also request GitHub’s API to pick the matching installer file, and it may keep that response in sessionStorage for a short time. GitHub’s privacy policy applies to processing by GitHub: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. The installer files are hosted by GitHub, not on the home server.</p>
       <h2>The Fundus application</h2>
-      <p>Fundus runs on your computer. Its file index stays on the device. The application source has no network client and no telemetry. It does not send file names, search queries, or usage data to IT-Microevo or to anyone else.</p>
+      <p>Fundus keeps its file index on your computer. It does not send file names, search queries, or usage data. If “Automatically check for updates” is on (the default), the app contacts GitHub (github.com and objects.githubusercontent.com) to see whether a new version exists and, if you agree, to download it. That request includes your IP address and the usual connection data. You can switch the automatic check off in the settings; then Fundus makes no network request at startup. A manual check runs only when you click the button. There is no other telemetry.</p>
       <h2>Your rights</h2>
       <p>You can ask for access, rectification, erasure, and restriction of processing. You can object to processing and ask for data portability, where those rights apply. You can also lodge a complaint with a supervisory authority. Write to <a href="mailto:nhe@it-microevo.de">nhe@it-microevo.de</a>.</p>
     </div>
@@ -302,7 +319,7 @@ function privacyPage() {
       <h2>Downloads und GitHub</h2>
       <p>Die Download-Schaltflächen verlinken auf <a href="https://github.com/Follor09/fundus/releases/latest">github.com/Follor09/fundus/releases/latest</a>. Der Browser kann zusätzlich die API von GitHub aufrufen, um die passende Installationsdatei zu wählen, und die Antwort kurz in sessionStorage behalten. Für die Verarbeitung durch GitHub gilt die Datenschutzerklärung von GitHub: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. Die Installationsdateien liegen bei GitHub, nicht auf dem Server zu Hause.</p>
       <h2>Die Anwendung Fundus</h2>
-      <p>Fundus läuft auf dem eigenen Rechner. Der Dateiindex bleibt auf dem Gerät. Im Quelltext der Anwendung gibt es keinen Netzwerk-Client und keine Telemetrie. Sie sendet keine Dateinamen, Suchanfragen oder Nutzungsdaten an IT-Microevo oder an jemand anderen.</p>
+      <p>Fundus behält den Dateiindex auf deinem Rechner. Es sendet keine Dateinamen, Suchanfragen oder Nutzungsdaten. Wenn „Automatisch nach Updates suchen“ an ist (die Voreinstellung), kontaktiert die Anwendung GitHub (github.com und objects.githubusercontent.com), um zu prüfen, ob eine neue Version existiert, und lädt sie herunter, wenn du zustimmst. Dabei werden deine IP-Adresse und die üblichen Verbindungsdaten übertragen. Du kannst die automatische Prüfung in den Einstellungen ausschalten; dann stellt Fundus beim Start keine Netzwerkanfrage. Eine manuelle Prüfung läuft nur, wenn du die Schaltfläche drückst. Es gibt keine weitere Telemetrie.</p>
       <h2>Deine Rechte</h2>
       <p>Du kannst Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung verlangen. Du kannst der Verarbeitung widersprechen und Datenübertragbarkeit verlangen, soweit diese Rechte greifen. Du kannst dich außerdem bei einer Aufsichtsbehörde beschweren. Schreib an <a href="mailto:nhe@it-microevo.de">nhe@it-microevo.de</a>.</p>
     </div>

@@ -16,6 +16,7 @@ export interface Settings {
   hotkey: Hotkey;
   start_at_login: boolean;
   language: string;
+  auto_check_updates: boolean;
 }
 
 export interface SearchHit {
