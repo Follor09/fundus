@@ -1,7 +1,7 @@
 {
   "name": "fundus",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "SEE LICENSE IN LICENSE",
   "author": "IT-Microevo",
   "description": "Instant file-name search for Windows, macOS, and Linux. Free to use; source available to read.",

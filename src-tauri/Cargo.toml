@@ -1,6 +1,6 @@
 [package]
 name = "fundus"
-version = "0.2.0"
+version = "0.2.1"
 description = "Instant file-name search for Windows, macOS, and Linux"
 authors = ["IT-Microevo"]
 license-file = "../LICENSE"
