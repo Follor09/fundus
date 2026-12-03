@@ -1,0 +1,14 @@
+# Example cloudflared config on the Raspberry Pi.
+# The tunnel UUID and credentials file come from `cloudflared tunnel create`.
+# DNS for it-microevo.de already lives on Cloudflare (the registrar is Strato;
+# leave the nameservers on Cloudflare). Do not publish the Pi's home IP.
+
+tunnel: TUNNEL_UUID
+credentials-file: /home/pi/.cloudflared/TUNNEL_UUID.json
+
+ingress:
+  - hostname: it-microevo.de
+    service: http://127.0.0.1:80
+  - hostname: www.it-microevo.de
+    service: http://127.0.0.1:80
+  - service: http_status:404

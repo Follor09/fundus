@@ -1,0 +1,115 @@
+{
+  "slug": "fundus",
+  "order": 10,
+  "name": "Fundus",
+  "year": "2026",
+  "platforms": ["Windows", "macOS", "Linux"],
+  "en": {
+    "card": "Instant file-name search for Windows, macOS, and Linux.",
+    "tagline": "Find a file by name the moment it exists.",
+    "paragraphs": [
+      "Fundus is a small search window for file names. A hotkey opens it. You type a few letters, and matching files and folders appear as you type.",
+      "The first scan covers the folders you choose and is saved on disk, so the next start is ready immediately. While Fundus is running, new, renamed, and deleted files update the index without a manual rescan.",
+      "Open a file, show it in its folder, or copy the path. Filter by file or folder, by extension, or with * and ? wildcards. Sort by name, path, date, or size. The interface is in English and German. Nothing leaves the computer."
+    ],
+    "features": [
+      "Global hotkey, results as you type",
+      "Index saved on disk for a fast restart",
+      "Live updates while the app is open",
+      "Open, show in folder, copy path",
+      "English and German",
+      "Local only, no account, no telemetry"
+    ]
+  },
+  "de": {
+    "card": "Dateinamen sofort finden, auf Windows, macOS und Linux.",
+    "tagline": "Finde eine Datei am Namen, sobald sie existiert.",
+    "paragraphs": [
+      "Fundus ist ein kleines Suchfenster für Dateinamen. Ein Tastenkürzel öffnet es. Du tippst ein paar Buchstaben, und passende Dateien und Ordner erscheinen während der Eingabe.",
+      "Der erste Durchlauf erfasst die Ordner, die du auswählst, und speichert den Index auf der Platte. Der nächste Start ist sofort bereit. Solange Fundus läuft, landen neue, umbenannte und gelöschte Dateien im Index, ohne dass du neu scannen musst.",
+      "Datei öffnen, im Ordner zeigen oder den Pfad kopieren. Filtern nach Datei oder Ordner, nach Endung oder mit den Platzhaltern * und ?. Sortieren nach Name, Pfad, Datum oder Größe. Die Oberfläche gibt es auf Deutsch und Englisch. Es verlässt nichts den Rechner."
+    ],
+    "features": [
+      "Globales Tastenkürzel, Treffer während der Eingabe",
+      "Index auf der Platte, schneller Neustart",
+      "Live-Updates, solange das Programm läuft",
+      "Öffnen, im Ordner zeigen, Pfad kopieren",
+      "Deutsch und Englisch",
+      "Nur lokal, kein Konto, keine Telemetrie"
+    ]
+  },
+  "shots": [
+    {
+      "file": "search-en.svg",
+      "lang": "en",
+      "alt": "Fundus search window with the query report and three matching files."
+    },
+    {
+      "file": "search-de.svg",
+      "lang": "de",
+      "alt": "Fundus-Suchfenster mit dem Suchwort bericht und drei Treffern."
+    }
+  ],
+  "downloads": {
+    "github": { "owner": "", "repo": "fundus" },
+    "items": [
+      {
+        "id": "windows",
+        "match": "setup.exe",
+        "en": "Windows",
+        "de": "Windows",
+        "detailEn": "64-bit installer",
+        "detailDe": "64-Bit-Installer"
+      },
+      {
+        "id": "macosArm",
+        "match": "aarch64.dmg",
+        "en": "macOS",
+        "de": "macOS",
+        "detailEn": "Apple silicon",
+        "detailDe": "Apple Silicon"
+      },
+      {
+        "id": "macosIntel",
+        "match": "x64.dmg",
+        "en": "macOS",
+        "de": "macOS",
+        "detailEn": "Intel",
+        "detailDe": "Intel"
+      },
+      {
+        "id": "linuxAppImage",
+        "match": ".appimage&&amd64",
+        "en": "Linux",
+        "de": "Linux",
+        "detailEn": "AppImage",
+        "detailDe": "AppImage"
+      },
+      {
+        "id": "linuxDeb",
+        "match": ".deb&&amd64",
+        "en": "Linux",
+        "de": "Linux",
+        "detailEn": "Debian package",
+        "detailDe": "Debian-Paket"
+      }
+    ],
+    "overrides": {}
+  },
+  "requirements": {
+    "en": [
+      "Windows 10 or newer, 64-bit",
+      "macOS on Apple silicon or Intel",
+      "Linux x64: AppImage, or the .deb on Debian 12 and Ubuntu 22.04 or newer"
+    ],
+    "de": [
+      "Windows 10 oder neuer, 64 Bit",
+      "macOS mit Apple Silicon oder Intel",
+      "Linux x64: AppImage, oder das .deb auf Debian 12 und Ubuntu 22.04 oder neuer"
+    ]
+  },
+  "license": {
+    "en": "Free to download and use. Source available to read. No modifications, no forks, no redistribution.",
+    "de": "Kostenlos herunterladen und nutzen. Quellcode einsehbar. Keine Änderungen, keine Forks, keine Weitergabe."
+  }
+}

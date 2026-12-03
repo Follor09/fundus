@@ -1,0 +1,19 @@
+{
+  "slug": "example",
+  "order": 100,
+  "name": "Example",
+  "year": "2026",
+  "platforms": [],
+  "en": {
+    "card": "One sentence for the homepage card.",
+    "tagline": "One sentence under the title.",
+    "paragraphs": ["What it does, in plain language."],
+    "features": ["A concrete capability"]
+  },
+  "de": {
+    "card": "Ein Satz für die Karte auf der Startseite.",
+    "tagline": "Ein Satz unter der Überschrift.",
+    "paragraphs": ["Was es tut, in normalen Worten."],
+    "features": ["Eine konkrete Fähigkeit"]
+  }
+}

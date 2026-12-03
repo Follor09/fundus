@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+  <rect width="960" height="560" rx="18" fill="#f3efe4"/>
+  <text x="28" y="48" font-family="Palatino, Georgia, serif" font-size="28" fill="#1c1915">Fundus</text>
+  <text x="28" y="70" font-family="Segoe UI, sans-serif" font-size="12" fill="#5e564c">Auf diesem Rechner. Keine Telemetrie.</text>
+  <text x="28" y="128" font-family="Segoe UI, sans-serif" font-size="32" fill="#1c1915">bericht</text>
+  <line x1="28" y1="140" x2="932" y2="140" stroke="#1f3d34" stroke-width="2"/>
+  <rect x="28" y="156" width="62" height="24" rx="12" fill="#1f3d34"/>
+  <text x="40" y="172" font-family="Segoe UI, sans-serif" font-size="12" fill="#f3efe4">Alle</text>
+  <text x="104" y="172" font-family="Segoe UI, sans-serif" font-size="12" fill="#5e564c">Dateien</text>
+  <text x="164" y="172" font-family="Segoe UI, sans-serif" font-size="12" fill="#5e564c">Ordner</text>
+  <text x="28" y="214" font-family="Segoe UI, sans-serif" font-size="11" fill="#5e564c">NAME</text>
+  <text x="360" y="214" font-family="Segoe UI, sans-serif" font-size="11" fill="#5e564c">PFAD</text>
+  <text x="760" y="214" font-family="Segoe UI, sans-serif" font-size="11" fill="#5e564c">GRÖSSE</text>
+  <rect x="20" y="228" width="920" height="36" rx="6" fill="#efe6d4"/>
+  <rect x="20" y="228" width="4" height="36" fill="#8d6233"/>
+  <text x="36" y="251" font-family="Segoe UI, sans-serif" font-size="15" fill="#1c1915">Jahresbericht.pdf</text>
+  <text x="360" y="251" font-family="ui-monospace, monospace" font-size="12" fill="#5e564c">/home/ada/Dokumente</text>
+  <text x="760" y="251" font-family="ui-monospace, monospace" font-size="12" fill="#5e564c">182 KB</text>
+  <text x="36" y="291" font-family="Segoe UI, sans-serif" font-size="15" fill="#1c1915">bericht-entwurf.odt</text>
+  <text x="360" y="291" font-family="ui-monospace, monospace" font-size="12" fill="#5e564c">/home/ada/Arbeit</text>
+  <text x="760" y="291" font-family="ui-monospace, monospace" font-size="12" fill="#5e564c">44 KB</text>
+  <text x="36" y="327" font-family="Segoe UI, sans-serif" font-size="15" fill="#1c1915">Berichte</text>
+  <text x="360" y="327" font-family="ui-monospace, monospace" font-size="12" fill="#5e564c">/home/ada/Dokumente</text>
+  <text x="760" y="327" font-family="ui-monospace, monospace" font-size="12" fill="#5e564c">—</text>
+  <line x1="0" y1="370" x2="960" y2="370" stroke="#e0d5c3"/>
+  <text x="28" y="398" font-family="Segoe UI, sans-serif" font-size="12" fill="#5e564c">3 Treffer · 4 ms · 128.441 indiziert · Live</text>
+</svg>

@@ -1,0 +1,75 @@
+Fundus Source Available License
+Version 1.0 — 3 December 2026
+
+Copyright (c) 2026 IT-Microevo
+
+Kurzfassung (nicht bindend; maßgeblich ist der englische Text darunter):
+Fundus darf kostenlos heruntergeladen und unverändert benutzt werden.
+Der Quellcode darf gelesen werden. Änderungen, Forks, abgeleitete Werke
+und jede Weitergabe des Programms oder des Quellcodes sind nicht erlaubt.
+Alle übrigen Rechte bleiben bei IT-Microevo, einschließlich eigener
+kostenpflichtiger Zusatzfunktionen.
+
+------------------------------------------------------------------------
+
+This is a source-available license. It is not an open-source license.
+The English text below is the binding license. The German paragraph
+above is a summary and does not add or remove rights.
+
+1. Grant
+
+The copyright holder grants you a free, non-exclusive, non-transferable
+license to:
+
+(a) download the official, unmodified binaries from IT-Microevo and run
+    them, for any purpose; and
+
+(b) read the source code that IT-Microevo publishes, for reference.
+
+2. Reserved rights
+
+You may not, and you may not permit others to:
+
+(a) modify the software, or create derivative works based on it;
+(b) fork the project, or use the source to build a competing or
+    replacement program;
+(c) redistribute, republish, sublicense, sell, or otherwise make
+    available the source code or the binaries, whether modified or not;
+(d) remove copyright or license notices.
+
+These limits apply to the whole program and to any substantial part of
+it. Anything not granted above stays with IT-Microevo. That includes the
+right to ship separate paid features, and the right to change these
+terms for future versions.
+
+3. Official builds
+
+Binaries that IT-Microevo publishes through its own release process are
+the official builds. This license does not make you a distributor of
+those builds.
+
+4. No trademark license
+
+The names Fundus and IT-Microevo, and the program's logo, are not
+licensed for your use, except to refer to the official program.
+
+5. Termination
+
+If you break these terms, the license ends. If you come back into
+compliance within 30 days of a written notice, it is reinstated.
+Sections 2, 4, 6, and 7 still apply after termination.
+
+6. No warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+FROM OR IN CONNECTION WITH THE SOFTWARE OR THE USE OF THE SOFTWARE.
+
+7. Entire license
+
+This document is the whole license for the version of the software it
+ships with. It does not change any separate agreement you may have with
+IT-Microevo for a paid feature.
