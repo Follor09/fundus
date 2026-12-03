@@ -5,9 +5,18 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      publish:
+        description: What to publish
+        type: choice
+        options:
+          - App and website
+          - Website
+        default: App and website
 
 jobs:
   publish:
+    if: github.event_name == 'push' || github.event.inputs.publish != 'Website'
     permissions:
       contents: write
     strategy:
@@ -64,3 +73,44 @@ jobs:
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
+
+  website:
+    # The Pi downloads this archive from releases/latest/download/it-microevo-site.tar.gz.
+    # On a tag push it waits until tauri-action has created that tag's release.
+    # "Website" on workflow_dispatch uploads to the latest release and skips the app builds.
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Build the static site
+        run: node website/build.mjs
+
+      - name: Pack the site
+        run: tar -czf it-microevo-site.tar.gz -C website/dist .
+
+      - name: Upload the site to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event.inputs.publish }}" = "Website" ]; then
+            GITHUB_REF_NAME="$(gh release view --json tagName --jq .tagName)"
+            export GITHUB_REF_NAME
+          fi
+          echo "Release target: $GITHUB_REF_NAME"
+          deadline=$((SECONDS + 900))
+          until gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; do
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "Release $GITHUB_REF_NAME was not created within 15 minutes."
+              exit 1
+            fi
+            echo "Waiting for release $GITHUB_REF_NAME..."
+            sleep 20
+          done
+          gh release upload "$GITHUB_REF_NAME" it-microevo-site.tar.gz --clobber
