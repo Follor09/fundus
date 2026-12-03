@@ -111,5 +111,47 @@
   "license": {
     "en": "Free to download and use. Source available to read. No modifications, no forks, no redistribution.",
     "de": "Kostenlos herunterladen und nutzen. Quellcode einsehbar. Keine Änderungen, keine Forks, keine Weitergabe."
-  }
+  },
+  "faq": [
+    {
+      "en": {
+        "q": "Does Fundus upload my file names?",
+        "a": "No. The index stays on your computer. The app has no telemetry and does not contact a server."
+      },
+      "de": {
+        "q": "Lädt Fundus meine Dateinamen hoch?",
+        "a": "Nein. Der Index bleibt auf deinem Rechner. Die Anwendung hat keine Telemetrie und kontaktiert keinen Server."
+      }
+    },
+    {
+      "en": {
+        "q": "Where do the installers come from?",
+        "a": "From GitHub Releases for Follor09/fundus. This website does not host the installer files."
+      },
+      "de": {
+        "q": "Woher kommen die Installer?",
+        "a": "Von den GitHub-Releases von Follor09/fundus. Diese Website stellt die Installationsdateien nicht bereit."
+      }
+    },
+    {
+      "en": {
+        "q": "Which languages does the app speak?",
+        "a": "German and English. It follows the system language until you choose one in settings."
+      },
+      "de": {
+        "q": "Welche Sprachen spricht die Anwendung?",
+        "a": "Deutsch und Englisch. Sie folgt der Systemsprache, bis du in den Einstellungen eine wählst."
+      }
+    },
+    {
+      "en": {
+        "q": "May I change or redistribute Fundus?",
+        "a": "You may download and run it. The source is public so it can be read. Changes, forks, and redistribution are not allowed."
+      },
+      "de": {
+        "q": "Darf ich Fundus ändern oder weitergeben?",
+        "a": "Du darfst es herunterladen und benutzen. Der Quellcode ist öffentlich, damit man ihn lesen kann. Änderungen, Forks und Weitergabe sind nicht erlaubt."
+      }
+    }
+  ]
 }

@@ -84,8 +84,19 @@ function layout({ title, description, canonical, body, github }) {
   </header>
   <main id="content">${body}</main>
   <footer class="wrap site-footer">
-    <p>${both("© 2026 IT-Microevo. Free to use. Source available to read.", "© 2026 IT-Microevo. Kostenlos nutzbar. Quellcode einsehbar.")}</p>
-    <p><a href="/license/">${both("License", "Lizenz")}</a></p>
+    <div class="footer-row">
+      <div>
+        <p class="footer-brand">IT-Microevo</p>
+        <p>${both("© 2026 Niko Herrmann. Free to use. Source code publicly viewable.", "© 2026 Niko Herrmann. Kostenlos nutzbar. Quellcode öffentlich einsehbar.")}</p>
+      </div>
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="/datenschutz/">${both("Privacy", "Datenschutz")}</a>
+        <a href="/cookies/">Cookies</a>
+        <a href="/license/">${both("License", "Lizenz")}</a>
+        <a href="https://github.com/Follor09/fundus">GitHub</a>
+        <a href="mailto:nhe@it-microevo.de">nhe@it-microevo.de</a>
+      </nav>
+    </div>
   </footer>
   <script src="/assets/site.js"></script>
 </body>
@@ -116,7 +127,7 @@ function downloadBlock(project) {
     .join("\n");
   return `<section class="downloads">
     <h2>${both("Download", "Download")}</h2>
-    <p class="note">${both("Installers are served from the release host, not from this website.", "Die Installer kommen vom Release-Server, nicht von dieser Website.")}</p>
+    <p class="note">${both("The buttons open GitHub Releases. This website does not host the installers.", "Die Schaltflächen öffnen GitHub Releases. Diese Website stellt die Installer nicht bereit.")}</p>
     <div class="download-grid">${items}</div>
   </section>`;
 }
@@ -137,6 +148,7 @@ function projectPage(project) {
     .map(
       (shot) => `<figure data-lang="${escapeHtml(shot.lang || "en")}">
         <img src="/${escapeHtml(project.slug)}/${escapeHtml(shot.file)}" alt="${escapeHtml(shot.alt || project.name)}" />
+        <figcaption>${both("Interface illustration, not a screenshot.", "Darstellung der Oberfläche, kein Screenshot.")}</figcaption>
       </figure>`,
     )
     .join("");
@@ -151,13 +163,16 @@ function projectPage(project) {
           <div data-lang="en">${paragraphs("en")}</div>
           <div data-lang="de">${paragraphs("de")}</div>
         </div>
+        <h2>${both("Features", "Funktionen")}</h2>
         <ul class="features" data-lang="en">${features("en")}</ul>
         <ul class="features" data-lang="de">${features("de")}</ul>
+        ${requirementsBlock(project)}
+        ${faqBlock(project)}
+        ${sourceLink(project)}
       </div>
       <aside>
         ${downloadBlock(project)}
-        ${requirementsBlock(project)}
-        <p class="license-note">${both(escapeHtml(project.license?.en || ""), escapeHtml(project.license?.de || ""))}</p>
+        <p class="license-note">${both(escapeHtml(project.license?.en || ""), escapeHtml(project.license?.de || ""))} <a href="/license/">${both("Read the license", "Lizenz lesen")}</a></p>
       </aside>
     </div>
   </article>`;
@@ -168,6 +183,27 @@ function projectPage(project) {
     body,
     github: project.downloads?.github,
   });
+}
+
+function faqBlock(project) {
+  if (!Array.isArray(project.faq) || project.faq.length === 0) return "";
+  const items = project.faq
+    .map(
+      (item) => `<details>
+        <summary>${both(escapeHtml(item.en?.q || ""), escapeHtml(item.de?.q || ""))}</summary>
+        <p>${both(escapeHtml(item.en?.a || ""), escapeHtml(item.de?.a || ""))}</p>
+      </details>`,
+    )
+    .join("");
+  return `<section class="faq"><h2>${both("Questions", "Fragen")}</h2>${items}</section>`;
+}
+
+function sourceLink(project) {
+  const owner = project.downloads?.github?.owner || "";
+  const repo = project.downloads?.github?.repo || "";
+  if (!owner || !repo) return "";
+  const href = `https://github.com/${owner}/${repo}`;
+  return `<p class="source"><a href="${escapeHtml(href)}">${both("Source code on GitHub", "Quellcode auf GitHub")}</a></p>`;
 }
 
 function homePage(projects) {
@@ -181,15 +217,40 @@ function homePage(projects) {
     )
     .join("");
   const empty = `<p class="lede">${both("No projects yet.", "Noch keine Projekte.")}</p>`;
-  const body = `<section class="wrap hero">
-    <h1>IT-Microevo</h1>
-    <p class="lede">${both("Small programs that stay on your computer.", "Kleine Programme, die auf dem eigenen Rechner bleiben.")}</p>
+  const body = `<section class="hero-band">
+    <div class="wrap hero">
+      <p class="kicker">IT-Microevo</p>
+      <h1>${both("Small desktop tools, kept on your computer.", "Kleine Desktop-Werkzeuge, die auf dem Rechner bleiben.")}</h1>
+      <p class="lede">${both("Useful programs for Windows, macOS, and Linux. Free to use. The source code is publicly viewable on GitHub. No tracking and no ads.", "Nützliche Programme für Windows, macOS und Linux. Kostenlos nutzbar. Der Quellcode ist auf GitHub öffentlich einsehbar. Kein Tracking und keine Werbung.")}</p>
+      <ul class="facts">
+        <li>${both("Free to use", "Kostenlos nutzbar")}</li>
+        <li>${both("Source code publicly viewable", "Quellcode öffentlich einsehbar")}</li>
+        <li>${both("No tracking, no ads", "Kein Tracking, keine Werbung")}</li>
+      </ul>
+    </div>
+  </section>
+  <section class="wrap about" id="about">
+    <h2>${both("About IT-Microevo", "Über IT-Microevo")}</h2>
+    <div class="prose about-copy">
+      <div data-lang="en">
+        <p>IT-Microevo makes small desktop tools for everyday file work. The aim is software you can run on Windows, macOS, and Linux without an account.</p>
+        <p>The programs are free to use. The source code is published on GitHub so anyone can read it. That is not a permission to change it or to pass it on. Each project’s license says what is allowed.</p>
+        <p>The tools are privacy-friendly: no tracking, no advertising, and no need to send your files anywhere. Niko Herrmann builds them. Questions go to <a href="mailto:nhe@it-microevo.de">nhe@it-microevo.de</a>.</p>
+      </div>
+      <div data-lang="de">
+        <p>IT-Microevo macht kleine Desktop-Werkzeuge für die tägliche Arbeit mit Dateien. Das Ziel sind Programme, die unter Windows, macOS und Linux ohne Konto laufen.</p>
+        <p>Die Programme sind kostenlos nutzbar. Der Quellcode liegt auf GitHub, damit ihn jeder lesen kann. Das ist keine Erlaubnis, ihn zu ändern oder weiterzugeben. Die Lizenz des jeweiligen Projekts sagt, was erlaubt ist.</p>
+        <p>Die Werkzeuge sind datenschutzfreundlich: kein Tracking, keine Werbung, und die Dateien müssen nirgends hin. Niko Herrmann baut sie. Fragen gehen an <a href="mailto:nhe@it-microevo.de">nhe@it-microevo.de</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap projects-block">
     <h2 class="section-title">${both("Projects", "Projekte")}</h2>
     ${projects.length ? `<div class="cards">${cards}</div>` : empty}
   </section>`;
   return layout({
     title: "IT-Microevo",
-    description: "Small programs that stay on your computer. Fundus finds files by name.",
+    description: "Small desktop tools for Windows, macOS, and Linux. Free to use. Source code publicly viewable. No tracking.",
     canonical: `${site}/`,
     body,
   });
@@ -209,10 +270,80 @@ function licensePage(text) {
   });
 }
 
+function privacyPage() {
+  const body = `<article class="wrap legal">
+    <h1>${both("Privacy", "Datenschutz")}</h1>
+    <p class="lede">${both("What happens when you visit it-microevo.de, and what the Fundus app does not do.", "Was beim Besuch von it-microevo.de anfällt, und was die Anwendung Fundus nicht tut.")}</p>
+    <div class="prose" data-lang="en">
+      <h2>Controller</h2>
+      <p>Niko Herrmann<br />Email: <a href="mailto:nhe@it-microevo.de">nhe@it-microevo.de</a></p>
+      <h2>Hosting</h2>
+      <p>This website is served from Niko Herrmann’s own server at home. Visitors reach that server through Cloudflare. Cloudflare acts as a proxy and CDN and processes connection data, including IP addresses. That processing can include a transfer to the United States. Cloudflare is certified under the EU-US Data Privacy Framework.</p>
+      <h2>Server logs</h2>
+      <p>The home server can keep technical access logs: time, requested address, status code, browser type, and the forwarded IP address. The logs are used to run and protect the site. They are not used to build usage profiles or to show ads.</p>
+      <h2>No cookies, no analytics, no tracking</h2>
+      <p>This website does not set cookies. It does not use analytics and it does not track visitors. The language switch stores your choice in the browser’s localStorage under the key <code>itmicroevo.lang</code>. That value is not a cookie and it is not sent to this server. Details are on the <a href="/cookies/">cookies page</a>.</p>
+      <h2>Downloads and GitHub</h2>
+      <p>Download buttons link to <a href="https://github.com/Follor09/fundus/releases/latest">github.com/Follor09/fundus/releases/latest</a>. Your browser may also request GitHub’s API to pick the matching installer file, and it may keep that response in sessionStorage for a short time. GitHub’s privacy policy applies to processing by GitHub: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. The installer files are hosted by GitHub, not on the home server.</p>
+      <h2>The Fundus application</h2>
+      <p>Fundus runs on your computer. Its file index stays on the device. The application source has no network client and no telemetry. It does not send file names, search queries, or usage data to IT-Microevo or to anyone else.</p>
+      <h2>Your rights</h2>
+      <p>You can ask for access, rectification, erasure, and restriction of processing. You can object to processing and ask for data portability, where those rights apply. You can also lodge a complaint with a supervisory authority. Write to <a href="mailto:nhe@it-microevo.de">nhe@it-microevo.de</a>.</p>
+    </div>
+    <div class="prose" data-lang="de">
+      <h2>Verantwortlicher</h2>
+      <p>Niko Herrmann<br />E-Mail: <a href="mailto:nhe@it-microevo.de">nhe@it-microevo.de</a></p>
+      <h2>Hosting</h2>
+      <p>Diese Website liegt auf einem eigenen Server von Niko Herrmann zu Hause. Besucher erreichen ihn über Cloudflare. Cloudflare arbeitet als Proxy und CDN und verarbeitet dabei Verbindungsdaten, einschließlich IP-Adressen. Dabei kann eine Übermittlung in die USA stattfinden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert.</p>
+      <h2>Server-Logs</h2>
+      <p>Der Server zu Hause kann technische Zugriffsprotokolle speichern: Zeitpunkt, aufgerufene Adresse, Statuscode, Browsertyp und die weitergeleitete IP-Adresse. Die Protokolle dienen dem Betrieb und der Absicherung der Seite. Daraus werden keine Nutzungsprofile und keine Werbung gebaut.</p>
+      <h2>Keine Cookies, keine Analyse, kein Tracking</h2>
+      <p>Diese Website setzt keine Cookies. Es gibt kein Analysewerkzeug und kein Tracking. Die Sprachwahl wird im localStorage des Browsers unter dem Schlüssel <code>itmicroevo.lang</code> gespeichert. Das ist kein Cookie und wird nicht an diesen Server gesendet. Einzelheiten stehen auf der <a href="/cookies/">Cookies-Seite</a>.</p>
+      <h2>Downloads und GitHub</h2>
+      <p>Die Download-Schaltflächen verlinken auf <a href="https://github.com/Follor09/fundus/releases/latest">github.com/Follor09/fundus/releases/latest</a>. Der Browser kann zusätzlich die API von GitHub aufrufen, um die passende Installationsdatei zu wählen, und die Antwort kurz in sessionStorage behalten. Für die Verarbeitung durch GitHub gilt die Datenschutzerklärung von GitHub: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. Die Installationsdateien liegen bei GitHub, nicht auf dem Server zu Hause.</p>
+      <h2>Die Anwendung Fundus</h2>
+      <p>Fundus läuft auf dem eigenen Rechner. Der Dateiindex bleibt auf dem Gerät. Im Quelltext der Anwendung gibt es keinen Netzwerk-Client und keine Telemetrie. Sie sendet keine Dateinamen, Suchanfragen oder Nutzungsdaten an IT-Microevo oder an jemand anderen.</p>
+      <h2>Deine Rechte</h2>
+      <p>Du kannst Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung verlangen. Du kannst der Verarbeitung widersprechen und Datenübertragbarkeit verlangen, soweit diese Rechte greifen. Du kannst dich außerdem bei einer Aufsichtsbehörde beschweren. Schreib an <a href="mailto:nhe@it-microevo.de">nhe@it-microevo.de</a>.</p>
+    </div>
+  </article>`;
+  return layout({
+    title: "Privacy · IT-Microevo",
+    description: "Privacy notice for it-microevo.de. Controller: Niko Herrmann.",
+    canonical: `${site}/datenschutz/`,
+    body,
+  });
+}
+
+function cookiesPage() {
+  const body = `<article class="wrap legal">
+    <h1>Cookies</h1>
+    <p class="lede">${both("This site does not set cookies, so it does not ask for cookie consent.", "Diese Website setzt keine Cookies und fragt deshalb nicht nach einer Einwilligung.")}</p>
+    <div class="prose" data-lang="en">
+      <p>Nothing on it-microevo.de writes a cookie. There is no cookie banner because there is nothing to accept or refuse.</p>
+      <p>The language switch stores your choice in <code>localStorage</code> under the key <code>itmicroevo.lang</code>. That value stays in your browser. It is not a cookie, and it is not sent to this server. Clearing site data for it-microevo.de removes it.</p>
+      <p>On the Fundus page, the browser may keep GitHub’s latest release list in <code>sessionStorage</code> under a key that starts with <code>itmicroevo.release.</code> for up to one hour. <code>sessionStorage</code> is cleared when you close the tab. It is not a cookie and it is not sent to this server.</p>
+    </div>
+    <div class="prose" data-lang="de">
+      <p>it-microevo.de schreibt kein Cookie. Es gibt kein Cookie-Banner, weil es nichts anzunehmen oder abzulehnen gibt.</p>
+      <p>Der Sprachschalter speichert die Wahl im <code>localStorage</code> unter dem Schlüssel <code>itmicroevo.lang</code>. Der Wert bleibt im Browser. Er ist kein Cookie und wird nicht an diesen Server gesendet. Wer die Website-Daten für it-microevo.de löscht, entfernt ihn.</p>
+      <p>Auf der Fundus-Seite kann der Browser die letzte Release-Liste von GitHub bis zu einer Stunde im <code>sessionStorage</code> behalten, unter einem Schlüssel, der mit <code>itmicroevo.release.</code> beginnt. <code>sessionStorage</code> wird geleert, wenn der Tab geschlossen wird. Das ist kein Cookie und wird nicht an diesen Server gesendet.</p>
+    </div>
+  </article>`;
+  return layout({
+    title: "Cookies · IT-Microevo",
+    description: "it-microevo.de does not set cookies. The language choice is stored in localStorage.",
+    canonical: `${site}/cookies/`,
+    body,
+  });
+}
+
 export function renderPages(projects, licenseText) {
   const pages = {
     "index.html": homePage(projects),
     "license/index.html": licensePage(licenseText),
+    "datenschutz/index.html": privacyPage(),
+    "cookies/index.html": cookiesPage(),
   };
   for (const project of projects) {
     pages[`${project.slug}/index.html`] = projectPage(project);

@@ -40,13 +40,67 @@ test("ignores template folders and requires bilingual fields", () => {
   assert.ok(fs.existsSync(path.join(out.outDir, "assets", "site.css")));
 });
 
-test("fundus page points downloads at a release host", () => {
+test("downloads are pending without a github repo and linked when one is set", () => {
+  const pending = renderPages(
+    [
+      {
+        slug: "plain",
+        name: "Plain",
+        platforms: [],
+        en: { card: "c", tagline: "t", paragraphs: ["p"], features: ["f"] },
+        de: { card: "c", tagline: "t", paragraphs: ["p"], features: ["f"] },
+        downloads: {
+          github: { owner: "", repo: "" },
+          items: [{ id: "linuxDeb", match: ".deb", en: "Linux", de: "Linux", detailEn: "deb", detailDe: "deb" }],
+          overrides: {},
+        },
+      },
+    ],
+    "license",
+  );
+  const pendingHtml = pending["plain/index.html"];
+  assert.match(pendingHtml, /Release pending/);
+  assert.match(pendingHtml, /Release folgt/);
+  assert.doesNotMatch(pendingHtml, /releases\/latest/);
+
   const projects = loadProjects(path.join(path.dirname(new URL(import.meta.url).pathname), "projects"));
   const pages = renderPages(projects, "license");
   const html = pages["fundus/index.html"];
   assert.match(html, /href="https:\/\/it-microevo.de\/fundus\/"/);
   assert.match(html, /data-asset="linuxAppImage"/);
-  assert.match(html, /Release pending|Release folgt/);
+  assert.match(html, /https:\/\/github.com\/Follor09\/fundus\/releases\/latest/);
+  assert.match(html, /Latest release/);
+  assert.match(html, /Aktuelles Release/);
+  assert.match(html, /kein Screenshot/);
+  assert.match(html, /Fragen/);
+  assert.doesNotMatch(html, /Release pending/);
   assert.doesNotMatch(html, /\/var\/www/);
   assert.doesNotMatch(html, /open source/i);
+});
+
+test("legal pages, footer, and no remote assets", () => {
+  const projects = loadProjects(path.join(path.dirname(new URL(import.meta.url).pathname), "projects"));
+  const pages = renderPages(projects, "license text");
+  const css = fs.readFileSync(new URL("./src/site.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /fonts\.googleapis|fonts\.gstatic|cdnjs|unpkg|jsdelivr/);
+  for (const key of ["index.html", "fundus/index.html", "license/index.html", "datenschutz/index.html", "cookies/index.html"]) {
+    const html = pages[key];
+    assert.ok(html, key);
+    assert.match(html, /href="\/datenschutz\/"/);
+    assert.match(html, /href="\/cookies\/"/);
+    assert.match(html, /href="\/license\/"/);
+    assert.match(html, /href="https:\/\/github.com\/Follor09\/fundus"/);
+    assert.match(html, /mailto:nhe@it-microevo.de/);
+    assert.doesNotMatch(html, /Impressum/);
+    assert.doesNotMatch(html, /fonts\.googleapis|cdnjs|unpkg|jsdelivr/);
+  }
+  const privacy = pages["datenschutz/index.html"];
+  assert.match(privacy, /Niko Herrmann/);
+  assert.match(privacy, /Cloudflare/);
+  assert.match(privacy, /Data Privacy Framework/);
+  assert.match(privacy, /localStorage/);
+  assert.match(pages["cookies/index.html"], /itmicroevo\.lang/);
+  assert.match(pages["cookies/index.html"], /sessionStorage/);
+  assert.match(pages["index.html"], /Über IT-Microevo/);
+  assert.match(pages["index.html"], /About IT-Microevo/);
 });
